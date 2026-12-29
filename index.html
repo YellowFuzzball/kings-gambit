@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>King's Gambit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff8e4%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232a1d12%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=150">
+  <style>
+    /* "i" button: pinned to the header's top-right corner. It takes no space in the layout. */
+    .banner { position: relative; }
+    .info-btn {
+      position: absolute; top: 6px; right: 6px; width: 30px; height: 30px;
+      padding: 0; font-size: 13px; line-height: 1; color: #fff;
+      background: #4fae5e; border: 3px solid #2a1d12; box-shadow: none;
+    }
+    /* Explanation box: a separate panel centred over the page. */
+    .info-backdrop {
+      position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(20, 16, 10, 0.45);
+    }
+    .score-info {
+      box-sizing: border-box; width: min(320px, 100%); max-height: 90vh; overflow: auto;
+      padding: 14px 16px; background: #f5ecd2; border: 4px solid #2a1d12;
+      box-shadow: 0 0 0 4px #c9a66b, 0 8px 0 4px rgba(0, 0, 0, 0.25);
+      font-family: "Press Start 2P", ui-monospace, Menlo, monospace; font-size: 9px; line-height: 1.8;
+      color: #2a1d12; text-align: left;
+    }
+    .score-info h3 { margin: 0 0 8px; font-size: 11px; color: #7a2d1b; text-align: center; }
+    .score-info p { margin: 6px 0; }
+    .score-info ul { margin: 6px 0; padding-left: 16px; }
+    .info-close { margin-top: 8px; font-size: 10px; padding: 10px 14px; }
+    #scoreInfoClose { display: block; margin: 8px auto 0; }
+    /* Avatar: same corner button as the "i", pinned to the top-left. */
+    .profile-btn { left: 6px; right: auto; }
+    .profile-btn svg { display: block; margin: auto; width: 16px; height: 16px; fill: currentColor; }
+    .profile-sync { margin-top: 14px; padding-top: 10px; border-top: 3px solid #2a1d12; }
+    .profile-sync h4 { margin: 0 0 6px; font-size: 10px; color: #7a2d1b; }
+    .profile-sync-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .profile-sync button { font-size: 9px; padding: 8px 10px; }
+    #profileCode {
+      display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px;
+      font: inherit; font-size: 8px; line-height: 1.5; color: #2a1d12; word-break: break-all;
+      background: #fff8e4; border: 3px solid #2a1d12; resize: vertical;
+    }
+    .profile-label { display: block; margin-top: 10px; }
+    .profile-name-row { display: flex; gap: 8px; margin-top: 6px; }
+    #profileName {
+      flex: 1; min-width: 0; box-sizing: border-box; padding: 8px;
+      font: inherit; font-size: 10px; color: #2a1d12;
+      background: #fff8e4; border: 3px solid #2a1d12;
+    }
+    #profileSave { font-size: 9px; padding: 8px 10px; }
+    .profile-stats { list-style: none; margin: 12px 0 0; padding: 0; }
+    .profile-stats li { margin: 6px 0; }
+    .profile-note { font-size: 8px; color: #7a2d1b; }
+    #profileClose { display: block; margin: 8px auto 0; }
+    /* Profile stats: tiles, perfect-move meter, 14-day chart and badges. */
+    #profileBox { width: min(340px, 100%); line-height: 1.5; }
+    .profile-stats { margin-top: 12px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-tile {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+      background: #fff8e4; border: 3px solid #2a1d12; box-shadow: 3px 3px 0 #c9a66b; text-align: center;
+    }
+    .stat-label { font-size: 7px; color: #7a2d1b; }
+    .stat-value { font-size: 16px; color: #2a1d12; line-height: 1.2; }
+    .stat-sub { font-size: 6px; color: #7a2d1b; line-height: 1.4; }
+    .perfect-meter { margin-top: 12px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 7px; color: #2a1d12; margin-bottom: 6px; }
+    .meter { height: 16px; background: #fff8e4; border: 3px solid #2a1d12; }
+    .meter-fill { height: 100%; background: repeating-linear-gradient(90deg, #4fae5e 0 8px, #3e8e4c 8px 10px); }
+    .chart, .badges { margin-top: 12px; }
+    .chart h4, .badges h4 { margin: 0 0 6px; font-size: 8px; color: #7a2d1b; }
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 74px; padding: 4px; background: #fff8e4; border: 3px solid #2a1d12; }
+    .bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+    .bar { width: 100%; min-height: 4px; background: #4fae5e; border: 2px solid #2a1d12; box-sizing: border-box; }
+    .bar.partial { background: #e0b04a; }
+    .bar.empty { min-height: 0; height: 0 !important; border: none; }
+    .bar-label { font-size: 6px; color: #7a2d1b; }
+    .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .badge {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: #7a6a4a; background: #e9dfc0; border: 3px dashed #7a6a4a;
+    }
+    .badge.earned { color: #2a1d12; background: #fff8e4; border: 3px solid #2a1d12; }
+    /* Badges: piece sprite on a coloured pixel burst. Locked badges show as pale silhouettes. */
+    .badge-art {
+      position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 4px; overflow: hidden; text-align: center;
+      background: radial-gradient(circle at 50% 42%, var(--hi) 0%, var(--lo) 78%);
+      border: 3px solid #2a1d12; box-shadow: 3px 3px 0 #c9a66b;
+    }
+    .badge-art::before {
+      content: ''; position: absolute; inset: -20%; pointer-events: none;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.2) 0 8deg, transparent 8deg 22.5deg);
+    }
+    .badge-art img { position: relative; width: 74%; height: auto; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(20, 16, 10, 0.45)); }
+    .badge-art.locked { background: #d8ccae; box-shadow: 3px 3px 0 #b8ac8e; }
+    .badge-art.locked::before { display: none; }
+    .badge-art.locked img { filter: brightness(0) opacity(0.3); }
+    .badge-popup-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 4px; }
+    .badge-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .badge-cells { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; justify-items: center; }
+    .badge-cells .badge-cell { width: 100%; max-width: 130px; }
+    .badge-cells .badge-art { width: 100%; }
+    .badge-popup-list .badge-cell { width: 136px; }
+    .badge-popup-list .badge-art { width: 108px; }
+    .badge-cap { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .bc-name { font-size: 10px; line-height: 1.6; color: #2a1d12; }
+    .bc-days { font-size: 9px; line-height: 1.6; color: #7a2d1b; }
+    #badgeClose { display: block; margin: 12px auto 0; }
+    #profileBox, #syncBox { position: relative; }
+    #syncBox h3 { padding: 0 30px; }
+    .profile-sync-actions button { font-size: 7px; padding: 6px 8px; }
+    .x-close { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; font-size: 14px; line-height: 1; }
+    #badgeBox { width: min(340px, 100%); }
+    /* Phones: the profile popup can scroll itself. The board and the page keep touch-action: none. */
+    #profileBox { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    /* Achievements: round tiles, kept apart from the square streak badges. */
+    .ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; justify-items: center; }
+    .ach-grid .badge-cell { width: 100%; max-width: 130px; }
+    .ach-grid .ach-art { width: 100%; max-width: none; }
+    .ach-art {
+      position: relative; width: 100%; max-width: 120px; aspect-ratio: 1; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 8px; text-align: center; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, var(--hi) 0%, var(--lo) 80%);
+      border: 3px solid #2a1d12; box-shadow: 0 0 0 3px #c9a66b, 3px 6px 0 rgba(0, 0, 0, 0.25);
+    }
+    .ach-art::before {
+      content: ''; position: absolute; inset: -20%; pointer-events: none;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.2) 0 8deg, transparent 8deg 22.5deg);
+    }
+    .ach-art.locked::before { display: none; }
+    .ach-art.locked { background: #d8ccae; box-shadow: 0 0 0 3px #c9b58e; }
+    .sigil { position: relative; width: 66%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    .sigil svg { width: 100%; height: auto; filter: drop-shadow(2px 2px 0 rgba(20, 16, 10, 0.45)); }
+    .sigil-brilliant { width: 56%; }
+    .sigil-brilliant svg { width: 100%; height: 100%; }
+    .sigil-bronze, .sigil-silver, .sigil-gold, .sigil-diamond { width: 84%; }
+    .sigil .shield { shape-rendering: crispEdges; }
+    .sigil .shield { position: absolute; left: 0; top: 0; width: 100%; height: 100%; filter: none; }
+    .ach-art.locked .sigil { filter: brightness(0) opacity(0.35); }
+    .badge-popup-list .ach-art { width: 108px; }
+    .profile-sync-open { display: block; margin: 12px auto 0; font-size: 9px; padding: 8px 10px; }
+  </style>
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="banner">
+      <h1>King's Gambit</h1>
+      <div class="meta">
+        <span id="dateLabel" class="chip"></span>
+        <span id="progress" class="chip"></span>
+        <span id="score" class="chip"></span>
+      </div>
+      <button id="infoBtn" class="info-btn" type="button" aria-label="How scoring works" aria-haspopup="dialog">i</button>
+      <button id="profileBtn" class="info-btn profile-btn" type="button" aria-label="Profile" aria-haspopup="dialog"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h6v1H1zM1 2h6v1H1zM2 3h4v1H2zM1 5h6v1H1zM0 6h8v1H0zM0 7h8v1H0z"/></svg></button>
+    </header>
+
+    <main>
+      <section id="start" class="panel start-card">
+        <h2>Ready?</h2>
+        <ul class="rules">
+          <li><strong>5</strong> boards</li>
+          <li><strong>30</strong> seconds per board</li>
+          <li><strong>1</strong> move per board</li>
+        </ul>
+        <p class="hint">Find the strongest move. Points depend on how close your move is to the engine's best.</p>
+        <div class="actions">
+          <button id="startBtn">Start</button>
+        </div>
+      </section>
+
+      <section id="play" class="panel">
+        <div class="play-main">
+          <div class="status">
+            <span id="turn" class="chip"></span>
+            <span id="timer" class="chip timer"><span class="timer-fill"></span><span class="timer-text">--:--</span></span>
+          </div>
+
+          <div id="board" class="board" aria-label="Chess board"></div>
+
+          <p id="pickedMove" class="hint"></p>
+
+          <div class="actions">
+            <button id="undoBtn" class="icon-btn" aria-label="Take move back" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M22 5H9.5L3 12l6.5 7H22z"/>
+              <path d="M14 9l5 6M19 9l-5 6" stroke="#f5ecd2" stroke-width="2" fill="none"/>
+            </svg>
+          </button>
+          <button id="lockBtn" disabled>Lock in move</button>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback" hidden>
+          <h2 id="feedbackHeading"></h2>
+          <p id="winLine" class="win-line"></p>
+          <ol id="topMoves"></ol>
+          <button id="nextBtn" hidden>Next board</button>
+        </div>
+      </section>
+
+      <section id="summary" class="panel" hidden>
+        <h2>Today's results</h2>
+        <p class="final">Score: <strong id="finalScore"></strong></p>
+        <table id="summaryList" class="results-table"></table>
+        <button id="copyBtn" type="button">Copy results</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="boardModalBackdrop" class="info-backdrop" hidden>
+    <div id="boardModal" class="score-info board-modal" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle">
+      <h3 id="boardModalTitle"></h3>
+      <div id="boardModalBoard" class="board mini-board"></div>
+      <p id="boardModalText"></p>
+      <button id="boardModalClose" class="info-close" type="button">Close</button>
+    </div>
+  </div>
+  <div id="scoreInfoBackdrop" class="info-backdrop" hidden>
+    <div id="scoreInfo" class="score-info" role="dialog" aria-modal="true" aria-labelledby="scoreInfoTitle">
+      <h3 id="scoreInfoTitle">How scoring works</h3>
+      <p>Your score for each board is determined by the difference in Win% between the top engine move and your chosen move.</p>
+      <p>Choosing the top engine move scores 100. For every 1% of Win% between the top engine move and your chosen move, you lose 4 points.</p>
+      <p>e.g: If the top engine move results in a Win% of 57%, and your chosen move results in 53%, your difference is 4%, therefore you lose 4x4 = 16 points, and you score an 84 for the board.</p>
+      <p>Your 5 daily board scores are summed for your daily total score, at a max of 500.</p>
+      <button id="scoreInfoClose" class="info-close" type="button">Got it</button>
+    </div>
+  </div>
+
+  <div id="profileBackdrop" class="info-backdrop" hidden>
+    <div id="profileBox" class="score-info" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button id="profileClose" class="x-close" type="button" aria-label="Close profile">&times;</button>
+      <h3 id="profileTitle">Profile</h3>
+      <label class="profile-label" for="profileName">Username</label>
+      <div class="profile-name-row">
+        <input id="profileName" type="text" maxlength="16" autocomplete="off" placeholder="Your name">
+        <button id="profileSave" type="button">Save</button>
+      </div>
+      <div id="profileStats" class="profile-stats"></div>
+      <p class="profile-note">Stats are saved in this browser only.</p>
+      <button id="profileSyncOpen" class="profile-sync-open" type="button">Move / Restore progress</button>
+    </div>
+  </div>
+
+  <div id="syncBackdrop" class="info-backdrop" hidden>
+    <div id="syncBox" class="score-info" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+      <button id="syncClose" class="x-close" type="button" aria-label="Close">&times;</button>
+      <h3 id="syncTitle">Move / Restore progress</h3>
+      <p class="profile-note">Copy your progress into a code, then paste that code on the other device and tap Restore.</p>
+      <div class="profile-sync-actions">
+        <button id="profileCopy" type="button">Copy my progress</button>
+        <button id="profileRestoreGo" type="button">Restore</button>
+      </div>
+      <textarea id="profileCode" rows="4" placeholder="Your code appears here, or paste one to restore"></textarea>
+      <p id="profileSyncStatus" class="profile-note" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="badgeBackdrop" class="info-backdrop" hidden>
+    <div id="badgeBox" class="score-info" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
+      <h3 id="badgeTitle">Badge Unlocked!</h3>
+      <div id="badgeList" class="badge-popup-list"></div>
+      <button id="badgeClose" class="info-close" type="button">Nice!</button>
+    </div>
+  </div>
+
+  <script src="rules.js?v=150"></script>
+  <script src="knight_mask.js?v=150"></script>
+  <script src="pieces.js?v=150"></script>
+  <script src="scene.js?v=150"></script>
+  <script src="game.js?v=150"></script>
+</body>
+</html>

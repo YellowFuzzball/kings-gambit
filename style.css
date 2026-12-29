@@ -1,0 +1,453 @@
+[hidden] { display: none !important; }
+:root {
+  --ink: #2a1d12;
+  --parch: #f5ecd2;
+  --parch-edge: #c9a66b;
+  --gold: #ffd54a;
+  --green: #4caf62;
+  --green-dark: #2b6e38;
+  --green-light: #8fdc9d;
+  --red: #c0392b;
+  --tile-light: none;
+  --tile-dark: none;
+}
+
+* { box-sizing: border-box; }
+
+/* No double-tap or pinch zoom, so quick taps on the board never zoom the page. */
+html, body { height: 100%; touch-action: none; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Press Start 2P", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink);
+  -webkit-font-smoothing: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* Scene layers are sized and placed by scene.js. */
+.scene-layer {
+  position: absolute;
+  display: block;
+  image-rendering: auto;
+}
+
+/* Clouds drift slowly to the left. The layer holds two copies of the sky, so the loop has no seam. */
+.scene-clouds {
+  animation: scene-drift 180s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scene-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-clouds { animation: none; }
+}
+
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+/* Pixel panels: a solid frame plus a stepped drop shadow. */
+.banner,
+.panel {
+  background: var(--parch);
+  border: 4px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--parch-edge), 0 8px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+/* Row 1: title and date. Row 2: board number and score. */
+.banner .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  padding: 0 34px; /* keeps the title clear of the avatar and i buttons */
+  font-size: 16px;
+  color: #7a2d1b;
+  text-shadow: 3px 3px 0 #ffe9a8;
+}
+
+h2 { margin: 0 0 10px; font-size: 13px; }
+
+.meta { display: flex; justify-content: center; gap: 20px; }
+.meta .chip { white-space: nowrap; }
+/* The row runs from the avatar's left edge to the i's right edge, with space below the buttons. */
+.banner .meta { align-self: stretch; margin: 8px -6px 0; justify-content: space-between; gap: 6px; }
+.banner .meta .chip { flex: 1 1 0; min-width: 0; text-align: center; }
+/* The board box keeps the width of "Board 1/5", so the hyphen on the start screen doesn't shrink it. */
+#progress { text-align: center; }
+
+.chip {
+  display: inline-block;
+  padding: 6px 8px;
+  background: #fff8e4;
+  border: 3px solid var(--ink);
+}
+
+main { margin-top: 20px; }
+
+.panel {
+  margin-top: 8px;
+  padding: 10px;
+}
+
+.wrap { padding: 20px 14px 10px; }
+.banner {
+  box-sizing: border-box;
+  width: var(--frame-width, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8px 12px;
+  background: rgba(245, 236, 210, 0.6);
+}
+.status { margin-bottom: 10px; } /* gap above and below the board matches */
+.hint { margin-top: 6px; }
+.actions { margin-top: 8px; }
+
+/* Start screen: more see-through than the board so the scene stays visible. */
+.start-card {
+  box-sizing: border-box;
+  width: var(--frame-width, 100%);
+  max-width: 100%;
+  margin: 20px auto 0;
+  background: rgba(245, 236, 210, 0.6);
+  text-align: center;
+  padding: 22px 18px;
+}
+.start-card h2 { font-size: 18px; margin-bottom: 16px; text-shadow: 2px 2px 0 #ffe9a8; }
+.rules {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  line-height: 2.2;
+  font-size: 12px;
+}
+.rules strong { color: #7a2d1b; font-size: 14px; }
+.start-card .hint { font-size: 9px; line-height: 1.8; color: #3a2a1a; }
+.start-card button { font-size: 14px; padding: 14px 26px; margin-top: 8px; }
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.timer { position: relative; overflow: hidden; font-size: 13px; min-width: 4.5em; text-align: center; }
+/* Time left as a bar behind the digits: full and green, shrinking through yellow to red. */
+.timer-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: #5cc96b;
+}
+.timer-text { position: relative; }
+/* Under 10 seconds the digits flash between red and ink; the timer stays visible. */
+.timer.urgent {
+  animation: flash-color 0.9s steps(1, start) infinite;
+}
+
+@keyframes flash-color {
+  0%, 49% { color: #c0392b; }
+  50%, 100% { color: var(--ink); }
+}
+
+/* Board: stone tiles from scene.js, with a carved frame. */
+.board {
+  /* Sized by fitBoard() in game.js so the whole game fits without scrolling. */
+  width: var(--board-size, min(100%, 460px));
+  max-width: 100%; /* never wider than the panel, even on narrow phones */
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 6px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--parch-edge);
+  image-rendering: pixelated;
+  touch-action: none; /* keeps phones from scrolling while a piece is dragged */
+}
+
+.sq {
+  position: relative;
+  margin: -0.25px; /* overlap neighbours so no sub-pixel seam shows between columns */
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sq.light { background-image: var(--tile-light); }
+.sq.dark  { background-image: var(--tile-dark); }
+
+/* Highlights are overlays, so the stone texture stays visible. */
+.sq::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sq.selected::before { box-shadow: inset 0 0 0 4px var(--gold); }
+.sq.picked::before   { background: rgba(90, 160, 255, 0.5); }
+.sq.prev::before     { background: rgba(255, 214, 102, 0.5); }
+.sq.from::before     { background: rgba(90, 160, 255, 0.45); }
+.sq.to::before       { background: rgba(90, 160, 255, 0.65); }
+
+/* Edge labels: rank numbers top-left, file letters bottom-right. */
+.coord {
+  position: absolute;
+  z-index: 2;
+  font-size: 7px;
+  line-height: 1;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.coord.rank { left: 3px; top: 3px; }
+.coord.file { right: 3px; bottom: 3px; }
+.sq.light .coord { color: #7a5f3a; }
+.sq.dark .coord { color: #f3e7c8; }
+
+/* Dragging: the source square's piece fades while a floating copy follows the pointer. */
+.sq.dragsrc .piece img { opacity: 0.3; }
+.drag-ghost {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 50;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.35));
+}
+
+.sq.target::after {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 38%;
+  width: 24%;
+  height: 24%;
+  background: rgba(40, 30, 20, 0.55);
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.piece img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  pointer-events: none;
+  /* A soft, hard-edged drop shadow lifts each stone off the tile. */
+  filter: drop-shadow(0 3px 0 rgba(20, 12, 4, 0.35));
+}
+
+.hint {
+  margin: 12px 0 0;
+  text-align: center;
+  min-height: 1.5em;
+  font-size: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Action row: the back button and lock button share one height. */
+.actions button { height: 52px; box-sizing: border-box; }
+
+/* Small square button to take the chosen move back. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  padding: 0;
+  color: #f5ecd2;
+  background: #6b4a2e;
+  box-shadow: inset -4px -4px 0 #45301c, inset 4px 4px 0 #9a7248;
+}
+.icon-btn:disabled {
+  background: #9c8f80;
+  box-shadow: inset -4px -4px 0 #6f6356, inset 4px 4px 0 #b9ad9e;
+}
+
+button {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 12px 16px;
+  color: #fff;
+  background: var(--green);
+  border: 4px solid var(--ink);
+  box-shadow: inset -4px -4px 0 var(--green-dark), inset 4px 4px 0 var(--green-light);
+  cursor: pointer;
+}
+button:active { transform: translateY(2px); }
+button:disabled {
+  background: #9aa39c;
+  box-shadow: inset -4px -4px 0 #6c746d, inset 4px 4px 0 #c3cbc5;
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin-top: 0; /* the gap under the board already matches the gap above it */
+  padding: 10px 10px 6px;
+  background: #fff8e4;
+  border: 4px solid var(--ink);
+}
+.feedback p { margin: 2px 0; line-height: 1.5; }
+.feedback .win-line { font-size: 10px; white-space: nowrap; }
+.feedback .formula { font-size: 9px; color: #3a2a1a; }
+.feedback ol {
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column; /* 1-3 down the left, 4-6 down the right */
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+.feedback li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  border-bottom: 2px dashed #d8c7a2;
+  font-size: 9px;
+}
+.feedback h2 { margin-bottom: 2px; font-size: 12px; }
+.feedback ol { margin: 4px 0 6px; }
+.feedback li.yours {
+  background: #d8f5d0;
+  box-shadow: inset 0 0 0 3px var(--green);
+}
+.feedback .pt { text-align: right; }
+.feedback button { margin-top: 4px; padding: 8px 14px; font-size: 10px; }
+/* Next board and see summary sit centred under the result. */
+#nextBtn, #copyBtn { display: block; margin: 16px auto 0; }
+
+/* The play area uses the same see-through panel as the header and results. */
+#play { background: rgba(245, 236, 210, 0.6); }
+
+#summary {
+  box-sizing: border-box;
+  width: var(--frame-width, 100%);
+  max-width: 100%;
+  margin: 20px auto 0;
+  padding: 18px;
+  text-align: center;
+  background: rgba(245, 236, 210, 0.6);
+}
+#summary h2 { font-size: 18px; margin-bottom: 16px; text-shadow: 2px 2px 0 #ffe9a8; }
+#summary p { line-height: 1.8; }
+.final { font-size: 12px; }
+/* Results table: each column lines up down the board list. */
+.results-table {
+  display: table;
+  margin: 8px auto 16px;
+  font-size: 10px;
+  line-height: 2;
+  text-align: left;
+  border-collapse: collapse;
+}
+.results-table td { padding: 0 6px; white-space: nowrap; text-align: center; }
+.results-table td.move,
+.results-table td.rank,
+.results-table td.loss { text-align: right; }
+.results-table td.pts { text-align: left; }
+.results-table td.dot { padding: 0 2px; }
+.hint, .label { font-family: inherit; }
+
+/* Wide, short windows: put the result beside the board so nothing scrolls. */
+/* The play panel uses the same shared width as the header and other boxes. */
+#play {
+  box-sizing: border-box;
+  width: var(--frame-width, 100%);
+  max-width: 100%;
+  margin: 8px auto 0;
+}
+
+@media (max-width: 480px) {
+  /* Results lines must fit on one line on phones. */
+  #summary { padding: 14px 6px; }
+  .results-table { font-size: 7.5px; }
+  .results-table td.icon { padding: 4px 2px 4px 0; }
+  .results-table .pos-btn { width: 2.1em; height: 2.1em; padding: 0.1em; font-size: inherit; }
+  .results-table .pos-btn svg { width: 1.3em; height: 1.3em; }
+  .results-table td { padding: 4px 2px; }
+  .results-table td.dot { padding: 0; }
+  /* Slightly see-through panels so the castle still shows behind them on phones. */
+  .panel:not(.start-card) { background: rgba(245, 236, 210, 0.88); }
+  body { font-size: 10px; }
+  h1 { font-size: 13px; }
+  .feedback li { font-size: 9px; }
+  .feedback .win-line { font-size: 9px; }
+  .timer { font-size: 11px; }
+  /* Date, board and score must share one line on phones. */
+  .meta .chip { font-size: 9px; padding: 5px 7px; border-width: 2px; }
+  .meta { gap: 20px; }
+}
+
+/* Board preview button at the start of each summary row. */
+.results-table td.icon { padding: 0 6px 0 0; }
+.pos-btn {
+  width: 20px; height: 20px; padding: 2px; line-height: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f5ecd2; border: 2px solid #2a1d12; box-shadow: none;
+}
+.pos-btn svg { width: 12px; height: 12px; display: block; }
+/* Board preview window: a mini board with the player's move highlighted. */
+.board-modal p { margin: 10px 0 0; text-align: center; }
+.mini-board.board { position: relative; width: 100%; max-width: 260px; margin: 10px auto 0; }
+.move-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.move-arrow polyline { fill: none; stroke: rgba(40, 90, 200, 0.8); stroke-width: 0.14; stroke-linecap: round; stroke-linejoin: round; }
+.move-arrow polygon { fill: rgba(40, 90, 200, 0.8); }
