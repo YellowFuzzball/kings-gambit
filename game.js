@@ -312,10 +312,12 @@
 
     const list = $('topMoves');
     list.innerHTML = '';
-    moves.slice(0, 6).forEach((m, i) => {
+    moves.slice(0, 6).forEach((m) => {
+      // Ties share a rank, so two moves with the same score are both #1.
+      const rank = 1 + moves.filter((x) => x.cp > m.cp).length;
       const li = document.createElement('li');
       li.innerHTML =
-        `<span class="mv">#${i + 1} ${m.san}</span>` +
+        `<span class="mv">#${rank} ${m.san}</span>` +
         `<span class="ev">${m.win.toFixed(1)}%</span>` +
         `<span class="pt">${pointsFor(m.loss)}</span>`;
       if (m.uci === result.uci) li.classList.add('yours');
@@ -758,7 +760,8 @@
     const elapsed = Math.floor((Date.now() - dayState.startedAt) / 1000);
     remaining = Math.max(0, RULES.secondsPerMove - elapsed);
     renderTimer();
-    if (remaining <= 0) finishPosition(null);
+    // Time up: whatever move is currently chosen counts, as if locked in.
+    if (remaining <= 0) finishPosition(candidate);
   }
 
   function startPosition(index) {
@@ -822,8 +825,8 @@
   function boardStats(all) {
     let boards = 0;
     let perfect = 0;
+    // Every board counts toward the total, including ones that timed out with no move.
     all.forEach((d) => d.results.forEach((r) => {
-      if (!r.uci) return;
       boards++;
       if (r.points === 100) perfect++;
     }));
@@ -1189,6 +1192,7 @@
       ...ACHIEVEMENTS.filter((a) => a.earned(st)).map((a) => ({ id: a.id, el: achCell(a, true) })),
     ].filter((c) => !seen.includes(c.id));
     if (!fresh.length) return;
+    $('badgeTitle').textContent = fresh.length > 1 ? 'Badges Unlocked!' : 'Badge Unlocked!';
     profile.badgesSeen = seen.concat(fresh.map((c) => c.id));
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
     const list = $('badgeList');
@@ -1449,7 +1453,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=151');
+    const res = await fetch('positions.json?v=152');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
