@@ -484,7 +484,7 @@
     }
     $('boardModalText').textContent = r.uci
       ? `You played ${r.san} for ${r.points} points.`
-      : `You ran out of time for ${r.points} points.`;
+      : `${r.points} points.`;
     $('boardModalBackdrop').hidden = false;
   }
 
@@ -548,7 +548,7 @@
         const sign = lost > 0 ? '-' : '';
         cells = [`${r.san}`, `#${rank}/${moves.length}`, `${sign}${lost.toFixed(1)}% vs best`, `${r.points}`];
       } else {
-        cells = ['No move', 'time ran out', '', '0'];
+        cells = ['', '', '', '0'];
       }
       const iconTd = document.createElement('td');
       iconTd.className = 'icon';
@@ -1453,7 +1453,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=154');
+    const res = await fetch('positions.json?v=155');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
