@@ -554,7 +554,7 @@
         const sign = lost > 0 ? '-' : '';
         cells = [`${r.san}`, `#${rank}/${moves.length}`, `${sign}${lost.toFixed(1)}% vs best`, `${r.points}`];
       } else {
-        cells = ['', 'Out of time', '', '0'];
+        cells = ['', '', '', '0'];
       }
       const iconTd = document.createElement('td');
       iconTd.className = 'icon';
@@ -1459,7 +1459,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=159');
+    const res = await fetch('positions.json?v=160');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
