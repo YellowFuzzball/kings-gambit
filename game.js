@@ -370,7 +370,7 @@
     const lines = dayState.results.map((r, i) => {
       const moves = today[i].moves;
       const m = r.uci ? moves.find((x) => x.uci === r.uci) : null;
-      if (!m) return `❌ · ${r.points} points`;
+      if (!m) return `❌ of ${moves.length} · ${r.points} points`;
       const rank = 1 + moves.filter((x) => x.cp > m.cp).length;
       return `${rankEmoji(rank)} of ${moves.length} · ${r.points} points`;
     });
@@ -1459,7 +1459,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=170');
+    const res = await fetch('positions.json?v=171');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
