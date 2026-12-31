@@ -217,13 +217,65 @@
     return c.toDataURL('image/png');
   }
 
+  // King: hand-drawn 17 x 29 pixel sprite. O outline, L light, M mid, D dark stone.
+  const KING_ROWS = [
+    '.......OOO.......',
+    '.......OLO.......',
+    '.....OOLMMOO.....',
+    '.....OLLMMDO.....',
+    '.....OOLMMOO.....',
+    '.......OMO.......',
+    '.......OMO.......',
+    '......OLMDO......',
+    '....OOLMMMDOO....',
+    '...OLLLMMMDDDO...',
+    '...OLLLMMMDDDO...',
+    '....OLLMMMDDO....',
+    '.....OLLMMDO.....',
+    '.....OLLMMDO.....',
+    '....OLLMMMDDO....',
+    '...OOLLMMMDDOO...',
+    '.....OLLMMDO.....',
+    '.....OLLMMDO.....',
+    '.....OLLMMDO.....',
+    '.....OLLMMDO.....',
+    '.....OLLMMDO.....',
+    '....OLLMMMDDO....',
+    '...OLLLMMMDDDO...',
+    '...OLLLMMMDDDO...',
+    '..OLLLLMMMMDDDO..',
+    'OOLLLLMMMMMMDDDOO',
+    'OLLLLLMMMMMMDDDDO',
+    'OOLLLLMMMMMMDDDOO',
+    '..OOOOOOOOOOOOO..'
+  ];
+  const KING_X0 = 7; // centres the sprite in the 32-pixel canvas
+
+  function renderPixelKing(colour) {
+    const { ramp, outline } = RAMPS[colour];
+    const palette = { O: outline, L: ramp[3], M: ramp[2], D: ramp[0] };
+    const c = document.createElement('canvas');
+    c.width = N;
+    c.height = N;
+    const g = c.getContext('2d');
+    KING_ROWS.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const t = row[x];
+        if (t === '.') continue;
+        g.fillStyle = palette[t];
+        g.fillRect(KING_X0 + x, y, 1, 1);
+      }
+    });
+    return c.toDataURL('image/png');
+  }
+
   const cache = {};
 
   // Returns a PNG data URL for a piece letter (uppercase = white, lowercase = black).
   window.pieceUrl = function (letter) {
     const colour = letter === letter.toUpperCase() ? 'white' : 'black';
     const key = letter.toUpperCase() + colour;
-    if (!cache[key]) cache[key] = renderSprite(letter.toUpperCase(), colour);
+    if (!cache[key]) cache[key] = letter.toUpperCase() === 'K' ? renderPixelKing(colour) : renderSprite(letter.toUpperCase(), colour);
     return cache[key];
   };
 
