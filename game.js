@@ -235,7 +235,11 @@
     const score = dayState.results.reduce((s, r) => s + r.points, 0);
     $('score').textContent = `Score ${score}`;
     $('dateLabel').textContent = dayKey;
-    $('turn').textContent = `${current.sideWhite ? 'White' : 'Black'} to move`;
+    // Once the move is locked in, the turn box shows the move that was played.
+    const mine = locked ? dayState.results[boardShown - 1] : null;
+    $('turn').textContent = mine && mine.uci
+      ? `You: ${mine.san}`
+      : `${current.sideWhite ? 'White' : 'Black'} to move`;
   }
 
   function renderTimer() {
@@ -303,6 +307,7 @@
       $('winLine').textContent =
         `Your move: ${r.move.win.toFixed(1)}% · Best: ${best.win.toFixed(1)}%`;
     } else {
+      $('feedbackHeading').textContent = '0 points · Out of time';
       $('winLine').textContent = '';
     }
 
@@ -549,7 +554,7 @@
         const sign = lost > 0 ? '-' : '';
         cells = [`${r.san}`, `#${rank}/${moves.length}`, `${sign}${lost.toFixed(1)}% vs best`, `${r.points}`];
       } else {
-        cells = ['', '', '', '0'];
+        cells = ['', 'Out of time', '', '0'];
       }
       const iconTd = document.createElement('td');
       iconTd.className = 'icon';
@@ -1454,7 +1459,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=157');
+    const res = await fetch('positions.json?v=158');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
