@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>King's Gambit</title>
-  <link rel="icon" type="image/png" href="favicon.png?v=153">
+  <link rel="icon" type="image/png" href="favicon.png?v=154">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=154">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=153">
+  <link rel="stylesheet" href="style.css?v=154">
   <style>
     /* "i" button: pinned to the header's top-right corner. It takes no space in the layout. */
     .banner { position: relative; }
@@ -23,14 +24,16 @@
       padding: 16px; background: rgba(20, 16, 10, 0.45);
     }
     .score-info {
-      box-sizing: border-box; width: min(320px, 100%); max-height: 90vh; overflow: auto;
+      box-sizing: border-box; width: min(360px, 100%); max-height: 90vh; overflow: auto;
       padding: 14px 16px; background: #f5ecd2; border: 4px solid #2a1d12;
       box-shadow: 0 0 0 4px #c9a66b, 0 8px 0 4px rgba(0, 0, 0, 0.25);
-      font-family: "Press Start 2P", ui-monospace, Menlo, monospace; font-size: 9px; line-height: 1.8;
+      font-family: "Press Start 2P", ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.7;
       color: #2a1d12; text-align: left;
     }
     .score-info h3 { margin: 0 0 8px; font-size: 11px; color: #7a2d1b; text-align: center; }
     .score-info p { margin: 6px 0; }
+    /* Supporting detail: smaller and muted, so the first two paragraphs read as the main rules. */
+    .score-info p.aside { font-size: 8px; line-height: 1.7; color: #6b5a44; margin-top: 12px; padding-top: 10px; border-top: 2px dashed #c9a66b; }
     .score-info ul { margin: 6px 0; padding-left: 16px; }
     .info-close { margin-top: 8px; font-size: 10px; padding: 10px 14px; }
     #scoreInfoClose { display: block; margin: 8px auto 0; }
@@ -230,8 +233,8 @@
       <h3 id="scoreInfoTitle">How scoring works</h3>
       <p>Your score for each board is determined by the difference in Win% between the top engine move and your chosen move.</p>
       <p>Choosing the top engine move scores 100. For every 1% of Win% between the top engine move and your chosen move, you lose 4 points.</p>
-      <p>e.g: If the top engine move results in a Win% of 57%, and your chosen move results in 53%, your difference is 4%, therefore you lose 4x4 = 16 points, and you score an 84 for the board.</p>
-      <p>Your 5 daily board scores are summed for your daily total score, at a max of 500.</p>
+      <p class="aside">e.g: If the top engine move results in a Win% of 57%, and your chosen move results in 53%, your difference is 4%, therefore you lose 4x4 = 16 points, and you score an 84 for the board.</p>
+      <p class="aside">Your 5 daily board scores are summed for your daily total score, at a max of 500.</p>
       <button id="scoreInfoClose" class="info-close" type="button">Got it</button>
     </div>
   </div>
@@ -273,10 +276,10 @@
     </div>
   </div>
 
-  <script src="rules.js?v=153"></script>
-  <script src="knight_mask.js?v=153"></script>
-  <script src="pieces.js?v=153"></script>
-  <script src="scene.js?v=153"></script>
-  <script src="game.js?v=153"></script>
+  <script src="rules.js?v=154"></script>
+  <script src="knight_mask.js?v=154"></script>
+  <script src="pieces.js?v=154"></script>
+  <script src="scene.js?v=154"></script>
+  <script src="game.js?v=154"></script>
 </body>
 </html>

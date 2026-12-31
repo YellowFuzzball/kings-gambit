@@ -293,7 +293,7 @@
     const moves = current.pos.moves;
     $('feedbackHeading').textContent = result.uci
       ? `${result.points} points`
-      : 'Time’s up: 0 points';
+      : '0 points';
 
     // Win chance is the stat the score is built on, so the explanation walks through it.
     const best = moves[0];
@@ -303,7 +303,7 @@
       $('winLine').textContent =
         `Your move: ${r.move.win.toFixed(1)}% · Best: ${best.win.toFixed(1)}%`;
     } else {
-      $('winLine').textContent = 'Time ran out: no move';
+      $('winLine').textContent = '';
     }
 
     // The results box replaces the picked-move hint, so hide the hint to keep the gap even.
@@ -1453,7 +1453,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=153');
+    const res = await fetch('positions.json?v=154');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
