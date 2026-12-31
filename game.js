@@ -1453,7 +1453,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=152');
+    const res = await fetch('positions.json?v=153');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
