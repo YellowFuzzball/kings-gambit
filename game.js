@@ -484,7 +484,7 @@
     }
     $('boardModalText').textContent = r.uci
       ? `You played ${r.san} for ${r.points} points.`
-      : `${r.points} points.`;
+      : `You ran out of time for ${r.points} points.`;
     $('boardModalBackdrop').hidden = false;
   }
 
@@ -1453,7 +1453,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=155');
+    const res = await fetch('positions.json?v=156');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
