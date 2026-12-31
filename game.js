@@ -413,7 +413,8 @@
     const pos = today[i];
     const r = dayState.results[i];
     const { board, sideWhite } = parseFen(pos.fen);
-    $('boardModalTitle').textContent = `Board ${i + 1}`;
+    const best = pos.moves[0];
+    $('boardModalTitle').textContent = `Board ${i + 1} (best move ${best.san})`;
     const el = $('boardModalBoard');
     el.innerHTML = '';
     // The position as it was shown, with the opponent's previous move highlighted.
@@ -1453,7 +1454,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=156');
+    const res = await fetch('positions.json?v=157');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
