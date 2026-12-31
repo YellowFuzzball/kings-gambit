@@ -5,6 +5,7 @@
 (function () {
   const N = 32; // sprite size in pixels
   const K = N / 48; // shapes are drawn on a 48-unit grid and scaled to N
+  const SPRITE_DY = 1; // every sprite sits one pixel row lower
 
   // ---- drawing helpers (fill with the current fillStyle) ----
   function fillPath(g, build) {
@@ -95,13 +96,14 @@
         g.setTransform(1, 0, 0, 1, 0, 0);
         KNIGHT_ROWS.forEach((row, y) => {
           for (let x = 0; x < row.length; x++) {
-            if (row[x] === '1') g.fillRect(Math.round(x * K), Math.round(y * K), 1, 1);
+            if (y >= 45) continue; // stop at the same base line as the other pieces
+            if (row[x] === '1') g.fillRect(Math.round(x * K), Math.round(y * K) + SPRITE_DY, 1, 1);
           }
         });
       },
       detail(g) {
         g.setTransform(1, 0, 0, 1, 0, 0);
-        g.fillRect(Math.round(20 * K) - 1, Math.round(15 * K) - 1, 2, 2); // eye
+        g.fillRect(Math.round(20 * K) - 1, Math.round(15 * K) - 1 + SPRITE_DY, 2, 2); // eye
       },
     },
     Q: {
@@ -151,7 +153,7 @@
     const g = c.getContext('2d');
     g.fillStyle = '#000';
     g.strokeStyle = '#000';
-    g.setTransform(K, 0, 0, K, 0, 0);
+    g.setTransform(K, 0, 0, K, 0, SPRITE_DY);
     drawFn(g);
     return g.getImageData(0, 0, N, N).data;
   }
@@ -166,6 +168,19 @@
     const shape = SHAPES[letter];
     const { ramp, outline } = RAMPS[colour];
     const body = maskOf((g) => shape.body(g));
+    // Mirror the body about the centre column so the silhouette is even on both sides.
+    // The knight is a side-on profile, so it is left as drawn.
+    if (letter.toUpperCase() !== 'N') {
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N / 2; x++) {
+          const a = (y * N + x) * 4 + 3;
+          const b = (y * N + (N - 1 - x)) * 4 + 3;
+          const m = Math.max(body[a], body[b]);
+          body[a] = m;
+          body[b] = m;
+        }
+      }
+    }
     const detail = maskOf((g) => shape.detail(g));
 
     const inside = (x, y) =>
@@ -218,54 +233,84 @@
   }
 
   // King: hand-drawn 17 x 29 pixel sprite. O outline, L light, M mid, D dark stone.
+  // 24x29 King, cleaned from the reference sprite, drawn to match the queen's footprint.
   const KING_ROWS = [
-    '.......OOO.......',
-    '.......OLO.......',
-    '.....OOLMMOO.....',
-    '.....OLLMMDO.....',
-    '.....OOLMMOO.....',
-    '.......OMO.......',
-    '.......OMO.......',
-    '......OLMDO......',
-    '....OOLMMMDOO....',
-    '...OLLLMMMDDDO...',
-    '...OLLLMMMDDDO...',
-    '....OLLMMMDDO....',
-    '.....OLLMMDO.....',
-    '.....OLLMMDO.....',
-    '....OLLMMMDDO....',
-    '...OOLLMMMDDOO...',
-    '.....OLLMMDO.....',
-    '.....OLLMMDO.....',
-    '.....OLLMMDO.....',
-    '.....OLLMMDO.....',
-    '.....OLLMMDO.....',
-    '....OLLMMMDDO....',
-    '...OLLLMMMDDDO...',
-    '...OLLLMMMDDDO...',
-    '..OLLLLMMMMDDDO..',
-    'OOLLLLMMMMMMDDDOO',
-    'OLLLLLMMMMMMDDDDO',
-    'OOLLLLMMMMMMDDDOO',
-    '..OOOOOOOOOOOOO..'
+    '..........OOOO..........',
+    '..........OLLO..........',
+    '.......OOOLLLLOOO.......',
+    '.......OLLLLLLLLO.......',
+    '.......OOOLLLLOOO.......',
+    '..........OLLO..........',
+    '..........OLLO..........',
+    '.....OOOOOLLLLOOOOO.....',
+    '...OOLLLLLLLLLLLLMMOO...',
+    '..OLLLLLLLLLLLLLLMMMMO..',
+    '.OLLLLLLLLLLLLLLLMMMMMO.',
+    'OLLLLLLLLLLLLLLLLMMMMMMO',
+    'OLLLLLLLLLLLLLLLLMMMMMMO',
+    'OLLLLLLLLLLLLLLLLMMMMMMO',
+    'OLLLLLLLLLLLLLLLLMMMMMMO',
+    '.OLLLLLLLLLLLLLLLMMMMMO.',
+    '..OLLLLLLLLLLLLLLMMMMO..',
+    '...OLLLLLLLLLLLLLMMMO...',
+    '....OLLLLLLLLLLLLMMO....',
+    '....OLLLLLLLLLLLLMMO....',
+    '....OOOOOOOOOOOOOOOO....',
+    '..OOLLLLLLLLLLLLLMMMOO..',
+    '..OLLLLLLLLLLLLLLMMMMO..',
+    '..OOOOOOOOOOOOOOOOOOOO..',
+    '..OLLLLLLLLLLLLLLMMMMO..',
+    '.OLLLLLLLLLLLLLLLMMMMMO.',
+    '.OLLLLLLLLLLLLLLLMMMMMO.',
+    '.OLLLLLLLLLLLLLLLMMMMMO.',
+    '.OOOOOOOOOOOOOOOOOOOOOO.',
   ];
-  const KING_X0 = 7; // centres the sprite in the 32-pixel canvas
+  const KING_X0 = 4; // matches the queen's 24-pixel width
+  const KING_Y0 = 2; // matches the queen's top and bottom rows, one row lower
 
+  // Draws the King with the same stone shading and grain as the other pieces (light from the top-left).
   function renderPixelKing(colour) {
     const { ramp, outline } = RAMPS[colour];
-    const palette = { O: outline, L: ramp[3], M: ramp[2], D: ramp[0] };
+    const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const rampRGB = ramp.map(hex);
+    const outRGB = hex(outline);
+    const cells = new Map();
+    KING_ROWS.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== '.') cells.set(`${KING_X0 + x},${KING_Y0 + y}`, row[x]);
+      }
+    });
+    const inside = (x, y) => cells.has(`${x},${y}`);
     const c = document.createElement('canvas');
     c.width = N;
     c.height = N;
-    const g = c.getContext('2d');
-    KING_ROWS.forEach((row, y) => {
-      for (let x = 0; x < row.length; x++) {
-        const t = row[x];
-        if (t === '.') continue;
-        g.fillStyle = palette[t];
-        g.fillRect(KING_X0 + x, y, 1, 1);
+    const out = c.getContext('2d');
+    const img = out.createImageData(N, N);
+    const d = img.data;
+    for (const [key, t] of cells) {
+      const [x, y] = key.split(',').map(Number);
+      const edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
+      let col;
+      if (edge || t === 'O') {
+        col = outRGB;
+      } else {
+        let L = 2;
+        if (!inside(x - 3, y) || !inside(x, y - 3)) L += 1;
+        if (!inside(x - 1, y - 1)) L += 1;
+        if (!inside(x + 3, y) || !inside(x, y + 3)) L -= 1;
+        const hsh = hash(x, y);
+        if (hsh === 0) L += 1;
+        if (hsh === 1) L -= 1;
+        L = Math.max(0, Math.min(4, L));
+        col = rampRGB[L];
       }
-    });
+      const i = (y * N + x) * 4;
+      d[i] = col[0];
+      d[i + 1] = col[1];
+      d[i + 2] = col[2];
+      d[i + 3] = 255;
+    }
+    out.putImageData(img, 0, 0);
     return c.toDataURL('image/png');
   }
 
