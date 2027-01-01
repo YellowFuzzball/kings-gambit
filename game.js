@@ -91,8 +91,13 @@
     return { rank, total: moves.length, move: m };
   }
 
+  // Play before FIRST_DAY is test play: it is never saved, streaked, badged or listed in history.
+  function isLive(key) {
+    return key >= FIRST_DAY;
+  }
+
   function storageKey(key) {
-    return `chessdaily:${key}`;
+    return `kingsgambit-v2:${key}`;
   }
 
   function loadDay(key) {
@@ -105,6 +110,7 @@
   }
 
   function saveDay() {
+    if (!isLive(dayKey)) return;
     localStorage.setItem(storageKey(dayKey), JSON.stringify(dayState));
   }
 
@@ -347,7 +353,7 @@
   }
 
   // Chess Daily number: the day the game first went live is Day 1.
-  const FIRST_DAY = '2026-12-17';
+  const FIRST_DAY = '2027-01-01'; // day 1
   const MEDALS = ['🥇', '🥈', '🥉'];
   const KEYCAPS = ['', '', '', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
 
@@ -798,7 +804,7 @@
   // ---------- Profile ----------
   // Username and stats live only in this browser's localStorage. Stats are
   // worked out from the saved day records each time the panel opens.
-  const PROFILE_KEY = 'chessdaily:profile';
+  const PROFILE_KEY = 'kingsgambit-v2:profile';
 
   function loadProfile() {
     try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}; } catch (e) { return {}; }
@@ -807,12 +813,12 @@
   // Every saved day record, oldest first: { key, num, results }.
   function readDays() {
     const days = [];
-    const prefix = 'chessdaily:';
+    const prefix = 'kingsgambit-v2:';
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k.startsWith(prefix)) continue;
       const key = k.slice(prefix.length);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) continue;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !isLive(key)) continue;
       let day;
       try { day = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
       days.push({ key, num: dayNumber(key), results: (day && day.results) || [] });
@@ -1190,6 +1196,7 @@
 
   // Called when a day finishes: any newly earned badge or achievement is shown once in a popup.
   function checkBadges() {
+    if (!isLive(dayKey)) return;
     const st = badgeStats();
     const profile = loadProfile();
     const seen = profile.badgesSeen || [];
@@ -1321,12 +1328,12 @@
 
   async function encodeProgress() {
     const days = {};
-    const prefix = 'chessdaily:';
+    const prefix = 'kingsgambit-v2:';
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k.startsWith(prefix)) continue;
       const key = k.slice(prefix.length);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) continue;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !isLive(key)) continue;
       days[key] = JSON.parse(localStorage.getItem(k));
     }
     const data = { v: 1, profile: loadProfile(), days };
@@ -1459,7 +1466,7 @@
     window.setupTheme();
     setFrameWidth();
 
-    const res = await fetch('positions.json?v=171');
+    const res = await fetch('positions.json?v=173');
     const data = await res.json();
     dayKey = dateKey();
     today = pickToday(data.positions, dayKey);
